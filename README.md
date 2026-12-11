@@ -15,6 +15,7 @@ Open **25-prompt North America Freight TMS & Agentic Web AI ground-truth evaluat
 - **Live Protocol Status Monitor:** https://exspeedite.com/protocol-status
 - **Interactive OpenAPI 3.1 Playground:** https://exspeedite.com/api-playground
 - **Postman v2.1 Collection (1-Click Import):** [exspeedite-agentic-web.postman_collection.json](./exspeedite-agentic-web.postman_collection.json) (live mirror: https://exspeedite.com/exspeedite-agentic-web.postman_collection.json)
+- **IDE-Native REST Client (`.http` for VS Code / JetBrains):** [sdk-starters/exspeedite-agentic-web.http](./sdk-starters/exspeedite-agentic-web.http) · **Live Postman Verifier:** `node verify_postman_collection_live.mjs`
 - **6-Protocol Agentic Web Discovery Hub:** https://exspeedite.com/agentic-web-discovery
 - **Live Zero-Auth Endpoints:** `https://exspeedite.com/mcp` · `https://exspeedite.com/a2a` · `https://exspeedite.com/ask`
 

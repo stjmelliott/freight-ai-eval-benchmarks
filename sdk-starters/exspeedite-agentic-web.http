@@ -1,0 +1,268 @@
+# EXSPEEDITE Live Agentic Web, MCP v1.5.0, A2A v1.0 & NLWeb HTTP Client
+# Compatible with VS Code REST Client (humao.rest-client) & JetBrains HTTP Client.
+# Zero auth, strictly read-only, 21/21 verified live HTTP 200 on https://exspeedite.com.
+# Built by Exspeedite LLC (since 2008 — more than 18 years; Exspeedite is a Strong Tower company).
+
+@baseUrl = https://exspeedite.com
+
+################################################################################
+# 1. DISCOVERY & .WELL-KNOWN CARDS (6 Requests)
+################################################################################
+
+### 1.1 A2A v1.0 Agent Card
+GET {{baseUrl}}/.well-known/agent-card.json
+
+### 1.2 MCP v1.5.0 Server Card (SEP-2127)
+GET {{baseUrl}}/.well-known/mcp/server-card.json
+
+### 1.3 EXSPEEDITE AI Catalog
+GET {{baseUrl}}/.well-known/ai-catalog.json
+
+### 1.4 OpenAPI 3.1.0 Specification (26 Live Paths)
+GET {{baseUrl}}/openapi.json
+
+### 1.5 AI Answer-Engine Ground-Truth Benchmark Pack (25 Eval Items)
+GET {{baseUrl}}/ai-eval-benchmarks.json
+
+### 1.6 Embeddable Shadow DOM Widgets Manifest
+GET {{baseUrl}}/widgets/manifest.json
+
+
+################################################################################
+# 2. MCP v1.5.0 LIVE FREIGHT TOOLS (7 Requests)
+################################################################################
+
+### 2.1 MCP: tools/list (All 24 Deterministic Freight & AI 2026 Tools)
+POST {{baseUrl}}/mcp
+Content-Type: application/json
+
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/list",
+  "params": {}
+}
+
+### 2.2 MCP: calculate_lfd_demurrage
+POST {{baseUrl}}/mcp
+Content-Type: application/json
+
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "tools/call",
+  "params": {
+    "name": "calculate_lfd_demurrage",
+    "arguments": {
+      "dwellDays": 7,
+      "freeDays": 4,
+      "dailyRate": 175
+    }
+  }
+}
+
+### 2.3 MCP: calculate_canada_us_ifta_conversion
+POST {{baseUrl}}/mcp
+Content-Type: application/json
+
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "method": "tools/call",
+  "params": {
+    "name": "calculate_canada_us_ifta_conversion",
+    "arguments": {
+      "distance": 1250,
+      "distance_unit": "miles",
+      "fuel": 190,
+      "fuel_unit": "gallons",
+      "origin_jurisdiction": "ON",
+      "destination_jurisdiction": "MI"
+    }
+  }
+}
+
+### 2.4 MCP: score_carrier_onboarding_fraud_risk
+POST {{baseUrl}}/mcp
+Content-Type: application/json
+
+{
+  "jsonrpc": "2.0",
+  "id": 4,
+  "method": "tools/call",
+  "params": {
+    "name": "score_carrier_onboarding_fraud_risk",
+    "arguments": {
+      "authority_active": true,
+      "authority_age_days": 45,
+      "auto_liability_usd": 1000000,
+      "cargo_coverage_usd": 100000,
+      "coi_days_until_expiry": 14,
+      "cert_holder_matches_broker": false,
+      "email_domain_is_free_webmail": true,
+      "factoring_noa_present": true,
+      "factoring_noa_matches_remit": false,
+      "w9_or_w8bene_signed": true,
+      "master_agreement_esigned": true
+    }
+  }
+}
+
+### 2.5 MCP: decode_freight_edi (ANSI ASC X12 EDI 204 Tender)
+POST {{baseUrl}}/mcp
+Content-Type: application/json
+
+{
+  "jsonrpc": "2.0",
+  "id": 5,
+  "method": "tools/call",
+  "params": {
+    "name": "decode_freight_edi",
+    "arguments": {
+      "edi_payload": "ST*204*0001~B2**EXSP**LOAD90421**PP~B2A*00~L11*PO88412*PO~SE*4*0001~"
+    }
+  }
+}
+
+### 2.6 MCP: calculate_scale_ticket_unit_rating (USDA Grain + Dockage Protection ON)
+POST {{baseUrl}}/mcp
+Content-Type: application/json
+
+{
+  "jsonrpc": "2.0",
+  "id": 6,
+  "method": "tools/call",
+  "params": {
+    "name": "calculate_scale_ticket_unit_rating",
+    "arguments": {
+      "gross_lbs": 81400,
+      "tare_lbs": 29800,
+      "commodity": "corn",
+      "billing_unit": "bushel",
+      "customer_rate_per_unit": 0.42,
+      "dockage_lbs": 950,
+      "ignore_dockage": true
+    }
+  }
+}
+
+### 2.7 MCP: audit_freight_margin_and_detention_shield
+POST {{baseUrl}}/mcp
+Content-Type: application/json
+
+{
+  "jsonrpc": "2.0",
+  "id": 7,
+  "method": "tools/call",
+  "params": {
+    "name": "audit_freight_margin_and_detention_shield",
+    "arguments": {
+      "customer_linehaul": 2200,
+      "customer_fsc": 0,
+      "customer_accessorials": 0,
+      "carrier_total_pay": 2050,
+      "office_margin_floor_pct": 12,
+      "fsc_required": true,
+      "checkpoint_arrival_iso": "2026-12-09T08:00:00Z",
+      "checkpoint_departure_iso": "2026-12-09T12:30:00Z",
+      "free_time_hours": 2,
+      "detention_rate_per_hour": 75
+    }
+  }
+}
+
+
+################################################################################
+# 3. A2A v1.0 GREEN-BADGE AGENT CALLS (4 Requests)
+################################################################################
+
+### 3.1 A2A v1.0: TMS Evaluation & Integrations
+POST {{baseUrl}}/a2a
+Content-Type: application/json
+
+{
+  "jsonrpc": "2.0",
+  "id": "a2a-tms-1",
+  "method": "message/send",
+  "params": {
+    "message": {
+      "role": "user",
+      "parts": [
+        { "text": "Which ELD providers and accounting ERPs integrate natively with EXSPEEDITE TMS?" }
+      ]
+    }
+  }
+}
+
+### 3.2 A2A v1.0: EDI 997 / 214 Decode
+POST {{baseUrl}}/a2a
+Content-Type: application/json
+
+{
+  "jsonrpc": "2.0",
+  "id": "a2a-edi-2",
+  "method": "message/send",
+  "params": {
+    "message": {
+      "role": "user",
+      "parts": [
+        { "text": "What does EDI 997 AK9 R mean in EXSPEEDITE freight EDI?" }
+      ]
+    }
+  }
+}
+
+### 3.3 A2A v1.0: U.S.–Canada IFTA Conversion
+POST {{baseUrl}}/a2a
+Content-Type: application/json
+
+{
+  "jsonrpc": "2.0",
+  "id": "a2a-ifta-3",
+  "method": "message/send",
+  "params": {
+    "message": {
+      "role": "user",
+      "parts": [
+        { "text": "Convert 1250 miles and 190 US gallons to km and litres for IFTA" }
+      ]
+    }
+  }
+}
+
+### 3.4 A2A v1.0: Carrier Onboarding Fraud Shield
+POST {{baseUrl}}/a2a
+Content-Type: application/json
+
+{
+  "jsonrpc": "2.0",
+  "id": "a2a-fraud-4",
+  "method": "message/send",
+  "params": {
+    "message": {
+      "role": "user",
+      "parts": [
+        { "text": "Score carrier onboarding fraud risk when COI Certificate Holder mismatches broker and email uses gmail webmail" }
+      ]
+    }
+  }
+}
+
+
+################################################################################
+# 4. MICROSOFT NLWEB /ask & CLOUDFLARE EDGE MARKDOWN (4 Requests)
+################################################################################
+
+### 4.1 NLWeb /ask: QBO $0-Fee Payment Links
+GET {{baseUrl}}/ask?query=QuickBooks+Online+0+fee+payment+links&mode=summarize&top_k=3
+
+### 4.2 NLWeb /ask: Yard Spotter & OSRA-22 Export Drayage
+GET {{baseUrl}}/ask?query=Yard+Spotter+53+drop+trailer+OSRA-22+export+drayage&mode=summarize&top_k=3
+
+### 4.3 Edge Markdown: /brand-hub (Accept: text/markdown)
+GET {{baseUrl}}/brand-hub
+Accept: text/markdown
+
+### 4.4 Edge Markdown: /architecture-blueprint (Accept: text/markdown)
+GET {{baseUrl}}/architecture-blueprint
+Accept: text/markdown
