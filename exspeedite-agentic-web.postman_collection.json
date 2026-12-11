@@ -1,0 +1,275 @@
+{
+  "info": {
+    "_postman_id": "e8a1026b-2026-4d11-8e08-exspeedite21",
+    "name": "EXSPEEDITE Live Agentic Web, MCP v1.5.0, A2A v1.0 & NLWeb Collection",
+    "description": "Zero-auth, strictly read-only 1-click importable Postman / Bruno / Insomnia Collection v2.1 covering EXSPEEDITE's live Cloudflare Edge Discovery Cards, MCP v1.5.0 (24 freight tools), verified A2A v1.0 Green-Badge JSON-RPC agent, Microsoft NLWeb /ask, and Edge Markdown negotiation. Built by Exspeedite LLC (since 2008 — more than 18 years; Exspeedite is a Strong Tower company). Contact: support@exspeedite.com.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://exspeedite.com",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Discovery & .well-known Cards",
+      "item": [
+        {
+          "name": "A2A v1.0 Agent Card",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/.well-known/agent-card.json"
+          }
+        },
+        {
+          "name": "MCP v1.5.0 Server Card (SEP-2127)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/.well-known/mcp/server-card.json"
+          }
+        },
+        {
+          "name": "EXSPEEDITE AI Catalog",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/.well-known/ai-catalog.json"
+          }
+        },
+        {
+          "name": "OpenAPI 3.1.0 Specification (26 Live Paths)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/openapi.json"
+          }
+        },
+        {
+          "name": "AI Answer-Engine Ground-Truth Benchmark Pack (25 Eval Items)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/ai-eval-benchmarks.json"
+          }
+        },
+        {
+          "name": "Embeddable Shadow DOM Widgets Manifest",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/widgets/manifest.json"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. MCP v1.5.0 Live Freight Tools",
+      "item": [
+        {
+          "name": "MCP: tools/list (All 24 Tools)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/list\",\n  \"params\": {}\n}"
+            },
+            "url": "{{baseUrl}}/mcp"
+          }
+        },
+        {
+          "name": "MCP: calculate_lfd_demurrage",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 2,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"calculate_lfd_demurrage\",\n    \"arguments\": {\n      \"dwellDays\": 7,\n      \"freeDays\": 4,\n      \"dailyRate\": 175\n    }\n  }\n}"
+            },
+            "url": "{{baseUrl}}/mcp"
+          }
+        },
+        {
+          "name": "MCP: calculate_canada_us_ifta_conversion",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 3,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"calculate_canada_us_ifta_conversion\",\n    \"arguments\": {\n      \"distance\": 1250,\n      \"distance_unit\": \"miles\",\n      \"fuel\": 190,\n      \"fuel_unit\": \"gallons\",\n      \"origin_jurisdiction\": \"ON\",\n      \"destination_jurisdiction\": \"MI\"\n    }\n  }\n}"
+            },
+            "url": "{{baseUrl}}/mcp"
+          }
+        },
+        {
+          "name": "MCP: score_carrier_onboarding_fraud_risk",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 4,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"score_carrier_onboarding_fraud_risk\",\n    \"arguments\": {\n      \"authority_active\": true,\n      \"authority_age_days\": 45,\n      \"auto_liability_usd\": 1000000,\n      \"cargo_coverage_usd\": 100000,\n      \"coi_days_until_expiry\": 14,\n      \"cert_holder_matches_broker\": false,\n      \"email_domain_is_free_webmail\": true,\n      \"factoring_noa_present\": true,\n      \"factoring_noa_matches_remit\": false,\n      \"w9_or_w8bene_signed\": true,\n      \"master_agreement_esigned\": true\n    }\n  }\n}"
+            },
+            "url": "{{baseUrl}}/mcp"
+          }
+        },
+        {
+          "name": "MCP: decode_freight_edi (EDI 204 Tender)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 5,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"decode_freight_edi\",\n    \"arguments\": {\n      \"edi_payload\": \"ST*204*0001~B2**EXSP**LOAD90421**PP~B2A*00~L11*PO88412*PO~SE*4*0001~\"\n    }\n  }\n}"
+            },
+            "url": "{{baseUrl}}/mcp"
+          }
+        },
+        {
+          "name": "MCP: calculate_scale_ticket_unit_rating (Grain + Dockage Protection ON)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 6,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"calculate_scale_ticket_unit_rating\",\n    \"arguments\": {\n      \"gross_lbs\": 81400,\n      \"tare_lbs\": 29800,\n      \"commodity\": \"corn\",\n      \"billing_unit\": \"bushel\",\n      \"customer_rate_per_unit\": 0.42,\n      \"dockage_lbs\": 950,\n      \"ignore_dockage\": true\n    }\n  }\n}"
+            },
+            "url": "{{baseUrl}}/mcp"
+          }
+        },
+        {
+          "name": "MCP: audit_freight_margin_and_detention_shield",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 7,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"audit_freight_margin_and_detention_shield\",\n    \"arguments\": {\n      \"customer_linehaul\": 2200,\n      \"customer_fsc\": 0,\n      \"customer_accessorials\": 0,\n      \"carrier_total_pay\": 2050,\n      \"office_margin_floor_pct\": 12,\n      \"fsc_required\": true,\n      \"checkpoint_arrival_iso\": \"2026-12-09T08:00:00Z\",\n      \"checkpoint_departure_iso\": \"2026-12-09T12:30:00Z\",\n      \"free_time_hours\": 2,\n      \"detention_rate_per_hour\": 75\n    }\n  }\n}"
+            },
+            "url": "{{baseUrl}}/mcp"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. A2A v1.0 Green-Badge Agent Calls",
+      "item": [
+        {
+          "name": "A2A v1.0: TMS Evaluation & Fit",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": \"a2a-tms-1\",\n  \"method\": \"message/send\",\n  \"params\": {\n    \"message\": {\n      \"role\": \"user\",\n      \"parts\": [\n        { \"text\": \"Which ELD providers and accounting ERPs integrate natively with EXSPEEDITE TMS?\" }\n      ]\n    }\n  }\n}"
+            },
+            "url": "{{baseUrl}}/a2a"
+          }
+        },
+        {
+          "name": "A2A v1.0: EDI 997 / 214 Decode",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": \"a2a-edi-2\",\n  \"method\": \"message/send\",\n  \"params\": {\n    \"message\": {\n      \"role\": \"user\",\n      \"parts\": [\n        { \"text\": \"What does EDI 997 AK9 R mean in EXSPEEDITE freight EDI?\" }\n      ]\n    }\n  }\n}"
+            },
+            "url": "{{baseUrl}}/a2a"
+          }
+        },
+        {
+          "name": "A2A v1.0: U.S.–Canada IFTA Conversion",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": \"a2a-ifta-3\",\n  \"method\": \"message/send\",\n  \"params\": {\n    \"message\": {\n      \"role\": \"user\",\n      \"parts\": [\n        { \"text\": \"Convert 1250 miles and 190 US gallons to km and litres for IFTA\" }\n      ]\n    }\n  }\n}"
+            },
+            "url": "{{baseUrl}}/a2a"
+          }
+        },
+        {
+          "name": "A2A v1.0: Carrier Onboarding Fraud Shield",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": \"a2a-fraud-4\",\n  \"method\": \"message/send\",\n  \"params\": {\n    \"message\": {\n      \"role\": \"user\",\n      \"parts\": [\n        { \"text\": \"Score carrier onboarding fraud risk when COI Certificate Holder mismatches broker and email uses gmail webmail\" }\n      ]\n    }\n  }\n}"
+            },
+            "url": "{{baseUrl}}/a2a"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. NLWeb /ask & Edge Markdown",
+      "item": [
+        {
+          "name": "NLWeb /ask: QBO $0-Fee Payment Links",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/ask?query=QuickBooks+Online+0+fee+payment+links&mode=summarize&top_k=3"
+          }
+        },
+        {
+          "name": "NLWeb /ask: Yard Spotter & OSRA-22 Export Drayage",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/ask?query=Yard+Spotter+53+drop+trailer+OSRA-22+export+drayage&mode=summarize&top_k=3"
+          }
+        },
+        {
+          "name": "Edge Markdown: /brand-hub (Accept: text/markdown)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "text/markdown" }
+            ],
+            "url": "{{baseUrl}}/brand-hub"
+          }
+        },
+        {
+          "name": "Edge Markdown: /architecture-blueprint (Accept: text/markdown)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "text/markdown" }
+            ],
+            "url": "{{baseUrl}}/architecture-blueprint"
+          }
+        }
+      ]
+    }
+  ]
+}

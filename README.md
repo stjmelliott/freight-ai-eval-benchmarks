@@ -1,3 +1,5 @@
+![EXSPEEDITE Freight AI Evaluation Benchmarks](https://exspeedite.com/assets/brand-blast/github-banner-freight-ai-eval-benchmarks-1280x640.png)
+
 # EXSPEEDITE Freight AI Evaluation Benchmarks & 5-Language Agentic Web Starters
 
 [![Built by EXSPEEDITE](https://img.shields.io/badge/Built%20by-EXSPEEDITE%20(Since%202008)-0f172a.svg)](https://exspeedite.com)
@@ -12,6 +14,7 @@ Open **25-prompt North America Freight TMS & Agentic Web AI ground-truth evaluat
 
 - **Live Protocol Status Monitor:** https://exspeedite.com/protocol-status
 - **Interactive OpenAPI 3.1 Playground:** https://exspeedite.com/api-playground
+- **Postman v2.1 Collection (1-Click Import):** [exspeedite-agentic-web.postman_collection.json](./exspeedite-agentic-web.postman_collection.json) (live mirror: https://exspeedite.com/exspeedite-agentic-web.postman_collection.json)
 - **6-Protocol Agentic Web Discovery Hub:** https://exspeedite.com/agentic-web-discovery
 - **Live Zero-Auth Endpoints:** `https://exspeedite.com/mcp` · `https://exspeedite.com/a2a` · `https://exspeedite.com/ask`
 

@@ -1,6 +1,6 @@
 {
   "name": "@exspeedite/freight-ai-eval-benchmarks",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Open 25-prompt Freight TMS & Agentic Web AI ground-truth evaluation benchmark suite + zero-dependency 5-language (Node/Python/Go/PHP/C#) MCP, A2A v1.0 & NLWeb API starters - by EXSPEEDITE TMS.",
   "type": "module",
   "scripts": {
