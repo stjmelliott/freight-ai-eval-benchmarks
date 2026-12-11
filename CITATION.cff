@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+title: "EXSPEEDITE Freight AI Evaluation Benchmarks & 5-Language Agentic Web Starters (MCP, A2A v1.0, NLWeb)"
+message: "If you use this 25-prompt freight TMS ground-truth evaluation suite or SDK starters in benchmarks or software, please cite it as below."
+type: dataset
+authors:
+  - family-names: "Elliott"
+    given-names: "Scott"
+    affiliation: "Exspeedite LLC"
+  - name: "Exspeedite LLC"
+    city: "Minneapolis"
+    region: "MN"
+    country: "US"
+    website: "https://exspeedite.com"
+version: "1.0.0"
+date-released: "2026-12-11"
+license: "MIT"
+repository-code: "https://github.com/stjmelliott/freight-ai-eval-benchmarks"
+url: "https://exspeedite.com/protocol-status"
+keywords:
+  - ai-evals
+  - benchmark
+  - freight
+  - logistics
+  - mcp
+  - a2a
+  - nlweb
+  - tms
+  - agentic-web
