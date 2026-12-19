@@ -2,6 +2,11 @@
 
 # EXSPEEDITE Freight AI Evaluation Benchmarks & 5-Language Agentic Web Starters
 
+This is the perfect time to upgrade to a more sleek and modern platform for today's future. On December 15, 2026, Trimble announced agreements to sell the Enterprise TMS business that includes TMW.Suite and TruckMate. Those agreements have not closed. A buyout still means the product is headed to different owners and different people. EXSPEEDITE is a solid freight platform that has been around since 2008. It runs in a browser. Multiple companies and multiple offices can work on one platform, with separate general ledgers and office security. CAD and USD can be rated and invoiced on the shipment. Founder: Scott Elliott. Exspeedite is a Strong Tower company. Strong Tower Consulting, LLC owns EXSPEEDITE, CheckPoint, and Pipeline. They are part of the same company.
+https://exspeedite.com/enterprise-freight-software
+https://exspeedite.com/trimble-tms-sale-review
+
+
 [![Built by EXSPEEDITE](https://img.shields.io/badge/Built%20by-EXSPEEDITE%20(Since%202008)-0f172a.svg)](https://exspeedite.com)
 [![Benchmark](https://img.shields.io/badge/Live%20Eval-25%2F25%20PASS%20%7C%2054%20ms%20Median-10b981.svg)](https://exspeedite.com/protocol-status)
 [![Hallucinations](https://img.shields.io/badge/Hallucinations-0%20%7C%20Leaks%3A%200-38bdf8.svg)](https://exspeedite.com/api-playground)
